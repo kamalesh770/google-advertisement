@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google - Explore the Future</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8faff;
+    color: #202124;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.logo {
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.b { color: #4285F4; }
+.r { color: #EA4335; }
+.y { color: #FBBC05; }
+.g { color: #34A853; }
+
+nav a {
+    text-decoration: none;
+    margin-left: 20px;
+    color: #333;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #4285F4;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 70px 8%;
+    gap: 40px;
+    background: linear-gradient(120deg, #e8f0fe, white);
+}
+
+.hero-content {
+    max-width: 500px;
+    animation: slide 1.5s ease;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #4285F4;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background: #4285F4;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.4s;
+}
+
+.btn:hover {
+    background: #174ea6;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #4285f455;
+}
+
+.hero img {
+    width: 50%;
+    border-radius: 25px;
+    animation: float 4s infinite ease-in-out;
+    box-shadow: 0 15px 35px #0002;
+}
+
+/* PRODUCTS */
+
+.products {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.products h2,
+.video-section h2 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 45px;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px #0001;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 30px #4285f455;
+}
+
+.card img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    font-size: 23px;
+}
+
+.card p {
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.card a {
+    color: #4285F4;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* VIDEO */
+
+.video-section {
+    padding: 80px 8%;
+    text-align: center;
+    background: #e8f0fe;
+}
+
+.video-section p {
+    color: #666;
+    margin: 20px 0 35px;
+}
+
+.video-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px #0002;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 90px 10%;
+    text-align: center;
+}
+
+.about h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+    color: #4285F4;
+}
+
+.about p {
+    color: #666;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(120deg, #4285F4, #174ea6);
+    color: white;
+}
+
+.contact h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    margin-bottom: 30px;
+}
+
+.contact .btn {
+    background: white;
+    color: #4285F4;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #202124;
+    color: white;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+@keyframes slide {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero img {
+        width: 100%;
+    }
+
+    .product-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="g">l</span><span class="r">e</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <h1>Explore The World With <span>Google</span></h1>
+
+        <p>
+            Search smarter. Discover more.
+            Experience the power of technology,
+            innovation and creativity.
+            Your world, connected by Google.
+        </p>
+
+        <a href="#products" class="btn">Explore Now →</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1000"
+         alt="Technology and innovation">
+
+</section>
+
+<section class="products" id="products">
+
+    <h2>Discover Google Products</h2>
+    <p class="subtitle">Technology that makes your life easier.</p>
+
+    <div class="product-container">
+
+        <div class="card">
+            <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png" alt="Google">
+            <h3>Google Search</h3>
+            <p>Find information from across the world in seconds.</p>
+            <a href="https://www.google.com">Learn More →</a>
+        </div>
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Google_Maps_icon_%282020%29.svg" alt="Google Maps">
+            <h3>Google Maps</h3>
+            <p>Explore places and discover your next destination.</p>
+            <a href="https://maps.google.com">Learn More →</a>
+        </div>
+
+        <div class="card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Google_Chrome_icon_%282011%29.png" alt="Chrome">
+            <h3>Google Chrome</h3>
+            <p>Experience fast and simple web browsing.</p>
+            <a href="https://www.google.com/chrome/">Learn More →</a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="video-section">
+
+    <h2>Innovation Beyond Imagination</h2>
+    <p>Discover how technology connects the world.</p>
+
+    <div class="video-container">
+        <iframe
+            src="https://www.youtube.com/embed/3KtWfp0UopM"
+            title="Google video"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</section>
+
+<section class="about" id="about">
+
+    <h2>About Google</h2>
+
+    <p>
+        Google is a technology company that helps people
+        access information, communicate and explore the world.
+        From Search and Maps to Chrome and cloud technologies,
+        Google continues to make information useful and accessible.
+    </p>
+
+</section>
+
+<section class="contact" id="contact">
+
+    <h2>The Future Starts With Google</h2>
+
+    <p>Discover. Create. Innovate.</p>
+
+    <a href="https://about.google/" class="btn">
+        Discover Google →
+    </a>
+
+</section>
+
+<footer>
+    <p>© 2026 Google Advertisement Concept | Student Project</p>
+</footer>
+
+</body>
+</html>
